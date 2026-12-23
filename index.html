@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>មគ្គុទ្ទេសក៍ចិញ្ចឹមឆ្កែ និងការពារសត្វអ្នកជិតខាង</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e1411;
+      --surface: #17211c;
+      --card: #1d2923;
+      --accent: #1f6f54;
+      --accent-soft: #64c2a0;
+      --warn: #e09f5a;
+      --text: #f3f7f5;
+      --muted: #c6d4cd;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Kantumruy Pro", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #182921, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 14px 48px;
+    }
+
+    .page {
+      width: min(940px, 100%);
+      margin: 0 auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h1,
+    .section-head h2 {
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .pill-warn {
+      background: rgba(224, 159, 90, 0.18);
+      color: #ffd39e;
+      border: 1px solid rgba(224, 159, 90, 0.35);
+    }
+
+    .pill-edu {
+      background: rgba(100, 194, 160, 0.16);
+      color: var(--accent-soft);
+      border: 1px solid rgba(100, 194, 160, 0.32);
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 360px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0b100d;
+      border: 1px solid var(--border);
+    }
+
+    .stage img,
+    .stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stage img.ken-burns {
+      animation: kenBurns 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.07) translate(-1.2%, -1.2%); }
+    }
+
+    .fallback-banner {
+      position: absolute;
+      inset: 0 0 42% 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(145deg, #2b1d17, #131c18);
+      color: #e6ece8;
+      z-index: 1;
+    }
+
+    .fallback-banner.show { display: flex; }
+    .fallback-banner small { color: #b7c6be; word-break: break-all; }
+
+    .text-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 36px 20px 20px;
+      background: linear-gradient(
+        to top,
+        rgba(8, 12, 10, 0.96) 0%,
+        rgba(8, 12, 10, 0.88) 68%,
+        rgba(8, 12, 10, 0) 100%
+      );
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .text-rise {
+      transform: translateY(120%);
+      opacity: 0;
+    }
+
+    .text-rise.play {
+      animation: slowRiseStop 5.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slowRiseStop {
+      0% { transform: translateY(120%); opacity: 0; }
+      35% { transform: translateY(25%); opacity: 0.95; }
+      100% { transform: translateY(0%); opacity: 1; }
+    }
+
+    .text-rise h3 {
+      font-size: clamp(1.05rem, 2.6vw, 1.45rem);
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .text-rise p {
+      font-size: clamp(0.9rem, 2vw, 1.03rem);
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button,
+    .pick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    button:hover,
+    .pick-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+    .edu-notes {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .note-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .note-card h4 { color: var(--accent-soft); margin-bottom: 4px; font-size: 1rem; }
+    .note-card p { color: var(--muted); font-size: 0.92rem; }
+
+    @media (max-width: 520px) {
+      .stage { aspect-ratio: 4 / 5; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- SECTION ទី ១: មាន់ងាប់ដោយសារឆ្កែខាំ/ស៊ី + រូបភាពស្លាកស្នាម + ស្លាយអត្ថបទ -->
+    <section class="section-box" aria-labelledby="sec1Title">
+      <div class="section-head">
+        <h1 id="sec1Title">Section ទី ១៖ ផលប៉ះពាល់ មាន់ងាប់ដោយសារឆ្កែខាំ និងស៊ី</h1>
+        <span class="pill pill-warn">ករណីសិក្សា &amp; ការប្រុងប្រយ័ត្ន</span>
+      </div>
+
+      <div class="stage">
+        <img id="sec1Img" class="ken-burns" src="assets/images/died_cheken.jpg" alt="ស្លាកស្នាមមាន់ងាប់ដោយសារឆ្កែខាំ" />
+        <video id="sec1Video" controls playsinline muted loop preload="metadata" hidden></video>
+
+        <div id="sec1Fallback" class="fallback-banner">
+          <strong>មិនទាន់មាន Media ក្នុង Folder</strong>
+          <small id="sec1Path">assets/images/died_cheken.jpg</small>
+        </div>
+
+        <div class="text-overlay">
+          <div id="sec1Text" class="text-rise">
+            <h3 id="sec1Heading"></h3>
+            <p id="sec1Desc"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button id="sec1Prev" type="button">◀ ស្លាយមុន</button>
+        <button id="sec1Next" type="button">ស្លាយបន្ទាប់ ▶</button>
+        <button id="sec1Replay" type="button">↻ រំកិលអត្ថបទម្តងទៀត</button>
+        <label class="pick-btn">
+          📷 តេស្ត Media ស្លាយនេះ
+          <input id="sec1File" type="file" accept="image/*,video/*" hidden />
+        </label>
+      </div>
+    </section>
+
+    <!-- SECTION ទី ២: វីដេអូសកម្មភាពឆ្កែមានសណ្តាប់ធ្នាប់ + អត្ថបទអប់រំ -->
+    <section class="section-box" aria-labelledby="sec2Title">
+      <div class="section-head">
+        <h2 id="sec2Title">Section ទី ២៖ វីដេអូសកម្មភាពឆ្កែមានសណ្តាប់ធ្នាប់</h2>
+        <span class="pill pill-edu">អប់រំ &amp; ការគ្រប់គ្រង</span>
+      </div>
+
+      <div class="stage">
+        <video id="sec2Video" controls playsinline muted loop preload="metadata">
+          <source src="assets/videos/care-short.mp4" type="video/mp4" />
+        </video>
+        <div id="sec2Fallback" class="fallback-banner">
+          <strong>មិនទាន់មានវីដេអូក្នុង Folder</strong>
+          <small id="sec2Path">assets/videos/care-short.mp4</small>
+        </div>
+
+        <div class="text-overlay">
+          <div id="sec2Text" class="text-rise play">
+            <h3>ចិញ្ចឹមដោយមានរបង វិន័យ និងការទទួលខុសត្រូវ</h3>
+            <p>ការបង្ហាត់សណ្តាប់ធ្នាប់ ពិនិត្យរបង និងការបំបែកឆ្កែកាចជួយការពារជីវិតសត្វអ្នកជិតខាង និងកាត់បន្ថយជម្លោះក្នុងសហគមន៍។</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button id="sec2Replay" type="button">↻ រំកិលអត្ថបទអប់រំម្តងទៀត</button>
+        <label class="pick-btn">
+          🎬 តេស្តវីដេអូ Section 2
+          <input id="sec2File" type="file" accept="video/*" hidden />
+        </label>
+      </div>
+
+      <div class="edu-notes">
+        <article class="note-card">
+          <h4>១. ការពារសត្វបក្សី &amp; មាន់ទា</h4>
+          <p>កុំទុកឆ្កែឱ្យរត់ចូលទីធ្លាផ្ទះគេ ជាពិសេសកន្លែងចិញ្ចឹមមាន់ ទា ឬសត្វតូចៗ។</p>
+        </article>
+        <article class="note-card">
+          <h4>២. របង និងការត្រួតពិនិត្យ</h4>
+          <p>បិទច្រកចេញចូលឱ្យជិត ជួសជុលប្រហោងដី និងចង/ដាក់ក្នុងទ្រុងពេលមានភ្ញៀវ ឬពេលយប់។</p>
+        </article>
+        <article class="note-card">
+          <h4>៣. ទំនួលខុសត្រូវសហគមន៍</h4>
+          <p>ចាក់វ៉ាក់សាំងការពារជំងឺឆ្កែឆ្កួត និងចូលរួមដោះស្រាយដោយសន្តិវិធីបើមានការខូចខាត។</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const sec1Slides = [
+      {
+        type: "image",
+        src: "assets/images/died_cheken.jpg",
+        heading: "ស្លាកស្នាមខូចខាតលើមាន់ចិញ្ចឹម",
+        desc: "ពេលឆ្កែរត់ចេញក្រៅរបង វាអាចខាំ ស៊ី ឬធ្វើឱ្យមាន់ទារបស់អ្នកជិតខាងងាប់ភ្លាមៗ បង្កជាការខាតបង់សេដ្ឋកិច្ច និងប៉ះពាល់ទំនាក់ទំនង។"
+      },
+      {
+        type: "image",
+        src: "assets/images/fence-dogs.jpg",
+        heading: "ហេតុផលដែលករណីនេះកើតឡើង",
+        desc: "របងសំណាញ់មានប្រហោង ទ្វារមិនបានបិទជិត ឬការចិញ្ចឹមជាហ្វូងដោយគ្មានការបំបែកឆ្កែដែលមានអាកប្បកិរិយាដេញខាំ។"
+      },
+      {
+        type: "video",
+        src: "assets/videos/care-short.mp4",
+        heading: "ការដោះស្រាយ និងការទទួលខុសត្រូវ",
+        desc: "ម្ចាស់ឆ្កែគួរពិភាក្សាដោយត្រង់ទៅត្រង់មកជាមួយអ្នកជិតខាង ជួសជុលរបងភ្លាមៗ និងកត់ត្រាវ៉ាក់សាំងដើម្បីការពារហានិភ័យបន្ត។"
+      }
+    ];
+
+    let s1Idx = 0;
+    let s1BlobUrl = null;
+    let s2BlobUrl = null;
+
+    const sec1Img = document.getElementById("sec1Img");
+    const sec1Video = document.getElementById("sec1Video");
+    const sec1Fallback = document.getElementById("sec1Fallback");
+    const sec1Path = document.getElementById("sec1Path");
+    const sec1Text = document.getElementById("sec1Text");
+    const sec1Heading = document.getElementById("sec1Heading");
+    const sec1Desc = document.getElementById("sec1Desc");
+
+    const sec2Video = document.getElementById("sec2Video");
+    const sec2Fallback = document.getElementById("sec2Fallback");
+    const sec2Path = document.getElementById("sec2Path");
+    const sec2Text = document.getElementById("sec2Text");
+
+    function playAnim(el) {
+      el.classList.remove("play");
+      void el.offsetWidth;
+      el.classList.add("play");
+    }
+
+    function renderSec1(i) {
+      const item = sec1Slides[i];
+      sec1Fallback.classList.remove("show");
+      sec1Path.textContent = item.src;
+      sec1Heading.textContent = item.heading;
+      sec1Desc.textContent = item.desc;
+
+      if (item.type === "video") {
+        sec1Img.hidden = true;
+        sec1Video.hidden = false;
+        sec1Video.src = item.src;
+        sec1Video.load();
+      } else {
+        sec1Video.pause();
+        sec1Video.hidden = true;
+        sec1Img.hidden = false;
+        sec1Img.alt = item.heading;
+        sec1Img.src = item.src;
+      }
+
+      playAnim(sec1Text);
+    }
+
+    sec1Img.addEventListener("error", () => {
+      sec1Img.hidden = true;
+      sec1Fallback.classList.add("show");
+    });
+
+    sec1Video.addEventListener("error", () => {
+      sec1Video.hidden = true;
+      sec1Fallback.classList.add("show");
+    });
+
+    document.getElementById("sec1Prev").addEventListener("click", () => {
+      s1Idx = (s1Idx - 1 + sec1Slides.length) % sec1Slides.length;
+      renderSec1(s1Idx);
+    });
+
+    document.getElementById("sec1Next").addEventListener("click", () => {
+      s1Idx = (s1Idx + 1) % sec1Slides.length;
+      renderSec1(s1Idx);
+    });
+
+    document.getElementById("sec1Replay").addEventListener("click", () => playAnim(sec1Text));
+
+    document.getElementById("sec1File").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (s1BlobUrl) URL.revokeObjectURL(s1BlobUrl);
+      s1BlobUrl = URL.createObjectURL(file);
+      const isVideo = file.type.startsWith("video/");
+      sec1Slides[s1Idx].type = isVideo ? "video" : "image";
+      sec1Slides[s1Idx].src = s1BlobUrl;
+      renderSec1(s1Idx);
+      sec1Path.textContent = `assets/${isVideo ? "videos" : "images"}/${file.name}`;
+      if (isVideo) sec1Video.play().catch(() => {});
+    });
+
+    sec2Video.addEventListener("error", () => {
+      sec2Video.hidden = true;
+      sec2Fallback.classList.add("show");
+    });
+
+    document.getElementById("sec2Replay").addEventListener("click", () => playAnim(sec2Text));
+
+    document.getElementById("sec2File").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (s2BlobUrl) URL.revokeObjectURL(s2BlobUrl);
+      s2BlobUrl = URL.createObjectURL(file);
+      sec2Fallback.classList.remove("show");
+      sec2Video.hidden = false;
+      sec2Video.src = s2BlobUrl;
+      sec2Path.textContent = `assets/videos/${file.name}`;
+      sec2Video.load();
+      sec2Video.play().catch(() => {});
+      playAnim(sec2Text);
+    });
+
+    renderSec1(s1Idx);
+  </script>
+</body>
+</html>
